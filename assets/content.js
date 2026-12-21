@@ -103,6 +103,9 @@ window.SITE_CONFIG = {
     contactTitle: "找到我的方式",
     contactNote: "点一下就能复制。加好友时备注「扩列」，我会更快通过。",
     /* 每条联系方式的 icon 是图标路径，留空或删除 icon 就会显示 type 的字母 */
+    /* href = 网页地址（手机上装了这个 App，系统会自动唤起它，本身就是跳转）
+       app  = App 的 URL Scheme，只有唤起不靠谱的平台才需要（目前只有 QQ）
+       copy = true 表示这条暂时还只能复制（拿不到可跳转的主页链接时） */
     contacts: [
       {
         type: "X",
@@ -110,8 +113,8 @@ window.SITE_CONFIG = {
         icon: "assets/icons/x.svg",
         value: "luoyandong120",
         hint: "神秘软件",
-        href: "",
-        copy: true,
+        href: "https://x.com/luoyandong120",
+        copy: false,
       },
       {
         type: "QQ",
@@ -119,8 +122,9 @@ window.SITE_CONFIG = {
         icon: "assets/icons/qq.svg",
         value: "3032786737",
         hint: "从哪知道我的",
-        href: "",
-        copy: true,
+        href: "https://wpa.qq.com/msgrd?v=3&uin=3032786737&site=qq&menu=yes",
+        app: "mqqapi://card/show_pslcard?src_type=internal&version=1&uin=3032786737&card_type=person&source=qrcode",
+        copy: false,
       },
       {
         type: "douyin",
@@ -128,8 +132,9 @@ window.SITE_CONFIG = {
         icon: "assets/icons/dy.svg",
         value: "21121089959",
         hint: "日常在线",
-        href: "",
-        copy: true,
+        href: "https://www.douyin.com/user/MS4wLjABAAAANFjAfLEF_hb2Qb5Ea_ZEw3Ubhu6HDkixfHyxzIL5_ntWd2Q2R9zMh4deQnOy7-GM",
+        app: "snssdk1128://user/profile/MS4wLjABAAAANFjAfLEF_hb2Qb5Ea_ZEw3Ubhu6HDkixfHyxzIL5_ntWd2Q2R9zMh4deQnOy7-GM",
+        copy: false,
       },
       {
         type: "RED",
@@ -137,8 +142,9 @@ window.SITE_CONFIG = {
         icon: "assets/icons/xiaohongshu.svg",
         value: "2890003023",
         hint: "日常碎片和乱七八糟的收藏",
-        href: "",
-        copy: true,
+        href: "https://www.xiaohongshu.com/user/profile/6203602c0000000010006fe0",
+        app: "xhsdiscover://user/6203602c0000000010006fe0",
+        copy: false,
       },
       {
         type: "BILI",
@@ -146,8 +152,9 @@ window.SITE_CONFIG = {
         icon: "assets/icons/bilibili.svg",
         value: "喵喵叫的孤冬面",
         hint: "佛系更新",
-        href: "",
-        copy: true,
+        href: "https://space.bilibili.com/1711140929",
+        app: "bilibili://space/1711140929",
+        copy: false,
       },
       {
         type: "tk",
@@ -155,8 +162,8 @@ window.SITE_CONFIG = {
         icon: "assets/icons/tk.svg",
         value: "luoyandong0",
         hint: "随缘更新",
-        href: "",
-        copy: true,
+        href: "https://www.tiktok.com/@luoyandong0",
+        copy: false,
       },
     ],
   },

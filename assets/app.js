@@ -74,6 +74,26 @@
     '<path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path>' +
     "</svg>";
 
+  var OPEN_ICON =
+    '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path d="M13 5h6v6"></path>' +
+    '<path d="M19 5l-8 8"></path>' +
+    '<path d="M18.5 14.5V18a1.5 1.5 0 0 1-1.5 1.5H6.5A1.5 1.5 0 0 1 5 18V7.5A1.5 1.5 0 0 1 6.5 6H10"></path>' +
+    "</svg>";
+
+  /* 手机/平板才尝试唤起 App，桌面浏览器直接走网页链接 */
+  var isMobileDevice =
+    typeof navigator !== "undefined" &&
+    /Android|iPhone|iPad|iPod|HarmonyOS|Mobile/i.test(navigator.userAgent || "");
+
+  /* 只接受 aaa: 这样的协议头，避免把 javascript: 之类的写进 href */
+  function safeAppScheme(value) {
+    var scheme = String(value || "").trim();
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(scheme)) return "";
+    if (/^(javascript|data|vbscript):/i.test(scheme)) return "";
+    return scheme;
+  }
+
   var prefersReducedMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -355,8 +375,25 @@
             "</a>"
           : '<span class="contact-value">' + escapeHtml(contact.value) + "</span>";
 
-        var copyButton = contact.copy
-          ? '<button class="copy-btn" type="button" data-copy="' +
+        var appScheme = safeAppScheme(contact.app);
+        var actionButton = "";
+
+        if (href) {
+          /* 能跳转就渲染成真链接：桌面新标签打开网页，手机由系统唤起 App */
+          actionButton =
+            '<a class="copy-btn open-btn" href="' +
+            escapeHtml(href) +
+            '"' +
+            linkAttributes(href) +
+            (appScheme ? ' data-app="' + escapeHtml(appScheme) + '"' : "") +
+            ' aria-label="打开' +
+            escapeHtml(contact.label) +
+            '">' +
+            OPEN_ICON +
+            "<span>打开</span></a>";
+        } else if (contact.copy) {
+          actionButton =
+            '<button class="copy-btn" type="button" data-copy="' +
             escapeHtml(contact.value) +
             '" data-copy-label="' +
             escapeHtml(contact.label) +
@@ -366,8 +403,8 @@
             escapeHtml(contact.value) +
             '">' +
             COPY_ICON +
-            "<span>复制</span></button>"
-          : "";
+            "<span>复制</span></button>";
+        }
 
         return (
           '<article class="contact-card" data-type="' +
@@ -385,7 +422,7 @@
           "</div>" +
           '<div class="contact-bottom">' +
           valueMarkup +
-          copyButton +
+          actionButton +
           "</div>" +
           "</article>"
         );
@@ -497,6 +534,35 @@
     textarea.remove();
     return succeeded;
   }
+
+  /* 带 data-app 的按钮：手机先试 App 的 Scheme，1.2 秒内没跳走就回落到网页 */
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest ? event.target.closest("[data-app]") : null;
+    if (!link || !isMobileDevice) return;
+
+    var scheme = safeAppScheme(link.getAttribute("data-app"));
+    var fallback = link.getAttribute("href") || "";
+    if (!scheme) return;
+
+    event.preventDefault();
+
+    var leftPage = false;
+    function markLeft() {
+      leftPage = true;
+    }
+    document.addEventListener("visibilitychange", markLeft);
+    window.addEventListener("pagehide", markLeft);
+
+    window.setTimeout(function () {
+      document.removeEventListener("visibilitychange", markLeft);
+      window.removeEventListener("pagehide", markLeft);
+      if (!leftPage && !document.hidden && fallback) {
+        window.location.href = fallback;
+      }
+    }, 1200);
+
+    window.location.href = scheme;
+  });
 
   document.addEventListener("click", async function (event) {
     var button = event.target.closest ? event.target.closest("[data-copy]") : null;

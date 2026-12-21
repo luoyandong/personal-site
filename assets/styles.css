@@ -1630,6 +1630,11 @@ a.contact-value:hover {
     transform 0.2s var(--ease-out);
 }
 
+a.copy-btn,
+a.copy-btn:hover {
+  text-decoration: none;
+}
+
 .copy-btn:hover {
   background: var(--ink);
   color: var(--bg);
