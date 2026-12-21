@@ -1533,30 +1533,41 @@ main,
 
 .contact-type {
   display: inline-grid;
-  min-width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
   flex-shrink: 0;
   place-items: center;
-  padding: 0 7px;
+  overflow: hidden;
+  padding: 0;
   border: 1.5px solid var(--ink);
   border-radius: 50%;
-  background: var(--surface);
+  background: #ffffff;
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.66rem;
   font-weight: 800;
   line-height: 1;
   letter-spacing: 0.02em;
 }
 
-.contact-card:nth-child(3n + 1) .contact-type {
-  background: var(--blue);
-  color: var(--blue-contrast);
+.contact-logo {
+  display: block;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
 }
 
-.contact-card:nth-child(3n + 3) .contact-type {
-  background: var(--acid);
-  color: #141510;
+.contact-card[data-type="RED"] .contact-logo {
+  width: 34px;
+  height: 34px;
+}
+
+.contact-type-fallback {
+  font: inherit;
+  line-height: 1;
 }
 
 .contact-name {
