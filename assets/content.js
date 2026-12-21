@@ -173,7 +173,7 @@ window.SITE_CONFIG = {
   /* ---------- 页脚 ---------- */
   footer: {
     line: "谢谢你路过这里。",
-    subline: "本站由 HTML / CSS / JavaScript 手搓，没有使用建站模板。",
+    subline: "本站由 洛炎冬闲暇时 手搓",
     update: "2026.12",
   },
 };
