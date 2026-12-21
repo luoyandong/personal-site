@@ -102,10 +102,12 @@ window.SITE_CONFIG = {
     ],
     contactTitle: "找到我的方式",
     contactNote: "点一下就能复制。加好友时备注「扩列」，我会更快通过。",
+    /* 每条联系方式的 icon 是图标路径，留空或删除 icon 就会显示 type 的字母 */
     contacts: [
       {
         type: "WX",
         label: "微信",
+        icon: "assets/icons/wechat.svg",
         value: "前面的区域以后再来探索吧",
         hint: "添加时备注「扩列」",
         href: "",
@@ -114,6 +116,7 @@ window.SITE_CONFIG = {
       {
         type: "QQ",
         label: "QQ",
+        icon: "assets/icons/qq.svg",
         value: "3032786737",
         hint: "从哪知道我的",
         href: "",
@@ -122,6 +125,7 @@ window.SITE_CONFIG = {
       {
         type: "MAIL",
         label: "邮箱",
+        icon: "assets/icons/mail.svg",
         value: "3032786737@qq.com",
         hint: "国内很少用邮箱吧，哈哈哈哈",
         href: "mailto:3032786737@qq.com",
@@ -130,6 +134,7 @@ window.SITE_CONFIG = {
       {
         type: "RED",
         label: "小红书",
+        icon: "assets/icons/xiaohongshu.svg",
         value: "2890003023",
         hint: "日常碎片和乱七八糟的收藏",
         href: "",
@@ -138,6 +143,7 @@ window.SITE_CONFIG = {
       {
         type: "BILI",
         label: "Bilibili",
+        icon: "assets/icons/bilibili.svg",
         value: "喵喵叫的孤冬面",
         hint: "佛系更新",
         href: "",
@@ -146,6 +152,7 @@ window.SITE_CONFIG = {
       {
         type: "GH",
         label: "GitHub",
+        icon: "assets/icons/github.svg",
         value: "前面的区域以后再来探索吧",
         hint: "啥也没有",
         href: "",
