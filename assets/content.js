@@ -124,7 +124,7 @@ window.SITE_CONFIG = {
         label: "邮箱",
         value: "3032786737@qq.com",
         hint: "国内很少用邮箱吧，哈哈哈哈",
-        href: "mailto:your_email@example.com",
+        href: "mailto:3032786737@qq.com",
         copy: true,
       },
       {
