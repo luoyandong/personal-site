@@ -44,6 +44,14 @@
     return "";
   }
 
+  function safeImageSrc(value) {
+    var src = String(value || "").trim();
+    if (!src) return "";
+    if (/^https?:\/\//i.test(src)) return src;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(src)) return "";
+    return src;
+  }
+
   function linkAttributes(href) {
     return /^https?:\/\//i.test(href)
       ? ' target="_blank" rel="noopener noreferrer"'
@@ -329,6 +337,14 @@
     contactGrid.innerHTML = contacts
       .map(function (contact) {
         var href = safeHref(contact.href);
+        var iconSrc = safeImageSrc(contact.icon);
+        var typeMarkup = iconSrc
+          ? '<img class="contact-logo" src="' +
+            escapeHtml(iconSrc) +
+            '" alt="" loading="lazy" decoding="async" draggable="false" data-fallback="' +
+            escapeHtml(contact.type || "") +
+            '">'
+          : escapeHtml(contact.type || "");
         var valueMarkup = href
           ? '<a class="contact-value" href="' +
             escapeHtml(href) +
@@ -354,10 +370,12 @@
           : "";
 
         return (
-          '<article class="contact-card">' +
+          '<article class="contact-card" data-type="' +
+          escapeHtml(contact.type || "") +
+          '">' +
           '<div class="contact-head-row">' +
           '<span class="contact-type" aria-hidden="true">' +
-          escapeHtml(contact.type || "") +
+          typeMarkup +
           "</span>" +
           '<div class="contact-name"><strong>' +
           escapeHtml(contact.label) +
@@ -489,6 +507,23 @@
     var succeeded = await copyText(value);
     showToast(succeeded ? "已复制" + label : "复制没有成功，请手动选择文字复制");
   });
+
+  /* 如果图标路径写错或图片加载失败，就退回显示 type 字母 */
+  document.addEventListener(
+    "error",
+    function (event) {
+      var image = event.target;
+      if (!image || !image.classList || !image.classList.contains("contact-logo")) return;
+      var container = image.parentNode;
+      if (!container) return;
+
+      var fallback = document.createElement("span");
+      fallback.className = "contact-type-fallback";
+      fallback.textContent = image.getAttribute("data-fallback") || "";
+      container.replaceChild(fallback, image);
+    },
+    true
+  );
 
   /* ==========================================================
      3. 主题切换
