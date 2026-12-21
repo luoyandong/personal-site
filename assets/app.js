@@ -341,7 +341,7 @@
         var typeMarkup = iconSrc
           ? '<img class="contact-logo" src="' +
             escapeHtml(iconSrc) +
-            '" alt="" loading="lazy" decoding="async" draggable="false" data-fallback="' +
+            '" alt="" draggable="false" data-fallback="' +
             escapeHtml(contact.type || "") +
             '">'
           : escapeHtml(contact.type || "");
