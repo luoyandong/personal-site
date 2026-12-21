@@ -68,6 +68,7 @@
 {
   type: "GH",
   label: "GitHub",
+  icon: "assets/icons/github.svg",
   value: "@your_id",
   hint: "放一些写过的代码和小项目",
   href: "",
@@ -81,6 +82,7 @@
 href: "https://github.com/你的用户名",
 ```
 
+- `icon` 是左侧圆形徽章里的图标路径。现在的微信、QQ、邮箱、小红书、Bilibili、GitHub 图标都在 `assets/icons` 里；想换别的 logo，把 SVG / PNG 放进这个文件夹，再修改 `icon` 即可。删掉 `icon` 这一行，或者图标加载失败时，会自动退回显示 `type` 里的字母。
 - 邮箱可以用 `mailto:你的邮箱@example.com`。改邮箱时，`value` 和 `href` 两处都要改成同一个邮箱地址，页脚的「写封信给我」按钮也会跟着更新。
 - 暂时没有链接就保留 `href: ""`，卡片仍然可以复制文字。
 - `link` 字段（在「最近在做」里）也是同样的写法，填 `https://...` 就会多出一个「去看看」按钮。
