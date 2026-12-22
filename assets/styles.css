@@ -991,7 +991,9 @@ main,
     transform: translateX(0);
   }
   to {
-    transform: translateX(-50%);
+    /* --marquee-shift 由 app.js 量出「一份字幕的真实宽度」后写入，
+       这样循环回到起点时刚好接上，不会露出空白 */
+    transform: translateX(calc(var(--marquee-shift, 50%) * -1));
   }
 }
 

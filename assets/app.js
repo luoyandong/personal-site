@@ -206,7 +206,43 @@
         })
         .join("");
       marqueeTrack.appendChild(marqueeGroup);
-      marqueeTrack.appendChild(marqueeGroup.cloneNode(true));
+
+      /* 首尾要接得上：按容器宽度算需要几份，位移量取「一份的真实宽度」，
+         否则一份比容器窄时，滚到后半段就会露出空白。 */
+      var marqueeTimer = null;
+
+      function layoutMarquee() {
+        var marqueeBar = marqueeTrack.parentNode;
+        if (!marqueeBar) return;
+
+        var groupWidth = marqueeGroup.getBoundingClientRect().width;
+        if (!groupWidth) return;
+
+        var barWidth = marqueeBar.clientWidth || window.innerWidth || 0;
+        var copies = Math.max(2, Math.ceil(barWidth / groupWidth) + 1);
+
+        while (marqueeTrack.children.length > 1) {
+          marqueeTrack.removeChild(marqueeTrack.lastChild);
+        }
+        for (var i = 1; i < copies; i += 1) {
+          marqueeTrack.appendChild(marqueeGroup.cloneNode(true));
+        }
+
+        marqueeTrack.style.setProperty("--marquee-shift", groupWidth + "px");
+        marqueeTrack.style.animationDuration =
+          Math.max(14, Math.round(groupWidth / 30)) + "s";
+      }
+
+      layoutMarquee();
+
+      window.addEventListener("resize", function () {
+        window.clearTimeout(marqueeTimer);
+        marqueeTimer = window.setTimeout(layoutMarquee, 180);
+      });
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(layoutMarquee);
+      }
     } else {
       var marqueeClip = marqueeTrack.closest(".marquee-clip");
       if (marqueeClip) marqueeClip.hidden = true;
