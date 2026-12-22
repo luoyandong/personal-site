@@ -850,3 +850,112 @@
     });
   }
 })();
+
+/* ============================================================
+   背景音乐
+   ============================================================ */
+(function () {
+  "use strict";
+
+  var config = window.SITE_CONFIG || {};
+  var music = config.music || {};
+  var btn = document.getElementById("music-toggle");
+  var audio = document.getElementById("bgm");
+
+  if (!btn || !audio) return;
+
+  if (!music.src) {
+    btn.hidden = true;
+    return;
+  }
+
+  var STORE_KEY = "site-music";
+  var saved = null;
+  try {
+    saved = window.localStorage.getItem(STORE_KEY);
+  } catch (e) {
+    saved = null;
+  }
+
+  audio.src = music.src;
+  audio.loop = music.loop !== false;
+  audio.volume =
+    typeof music.volume === "number" ? Math.min(1, Math.max(0, music.volume)) : 0.35;
+
+  function setUI(on) {
+    btn.classList.toggle("is-playing", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.setAttribute("aria-label", on ? "暂停背景音乐" : "播放背景音乐");
+    btn.title = on ? "暂停背景音乐" : "播放背景音乐";
+  }
+
+  function remember(on) {
+    try {
+      window.localStorage.setItem(STORE_KEY, on ? "on" : "off");
+    } catch (e) {}
+  }
+
+  setUI(false);
+
+  /* 音频加载失败（文件没上传 / 路径写错）就把按钮藏掉，别让用户点了没反应 */
+  audio.addEventListener("error", function () {
+    btn.hidden = true;
+  });
+
+  var handled = false;
+
+  function start() {
+    if (handled) return;
+    handled = true;
+    var played = audio.play();
+    if (played && played.then) {
+      played
+        .then(function () {
+          setUI(true);
+          remember(true);
+        })
+        .catch(function () {
+          setUI(false);
+        });
+    }
+  }
+
+  btn.addEventListener("click", function () {
+    handled = true;
+    if (audio.paused) {
+      var played = audio.play();
+      if (played && played.then) {
+        played
+          .then(function () {
+            setUI(true);
+            remember(true);
+          })
+          .catch(function () {
+            setUI(false);
+          });
+      }
+    } else {
+      audio.pause();
+      setUI(false);
+      remember(false);
+    }
+  });
+
+  audio.addEventListener("play", function () {
+    setUI(true);
+  });
+
+  audio.addEventListener("pause", function () {
+    setUI(false);
+  });
+
+  /* 上次主动关掉过，就不再自动响 */
+  var shouldAutoStart =
+    music.startOnFirstInteraction !== false && saved !== "off";
+
+  if (shouldAutoStart) {
+    ["pointerdown", "keydown", "touchstart"].forEach(function (type) {
+      window.addEventListener(type, start, { once: true, passive: true });
+    });
+  }
+})();

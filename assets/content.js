@@ -177,6 +177,18 @@ window.SITE_CONFIG = {
     fallbackTopic: "随便聊聊",
   },
 
+  /* ---------- 背景音乐 ---------- */
+  music: {
+    /* 把音乐文件放到 assets/music/bgm.mp3（mp3/m4a/ogg 都行，改这里的后缀即可）。
+       文件不存在时，右下角的音乐按钮会自动隐藏，不会出现点不动的按钮。 */
+    src: "assets/music/bgm.mp3",
+    volume: 0.35,
+    loop: true,
+    /* 浏览器禁止无交互自动播放：默认在你第一次点击 / 按键后自动开始。
+       不想自动开始就改成 false，只保留右下角按钮手动播放。 */
+    startOnFirstInteraction: true,
+  },
+
   /* ---------- 页脚 ---------- */
   footer: {
     line: "谢谢你路过这里。",

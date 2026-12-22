@@ -1881,6 +1881,31 @@ a.copy-btn:hover {
   text-wrap: balance;
 }
 
+.footer-mascot {
+  flex: 0 0 auto;
+  align-self: flex-end;
+  width: clamp(132px, 15vw, 214px);
+  height: auto;
+  margin: 0 auto 2px 0;
+  transform: rotate(-5deg);
+  transform-origin: 50% 100%;
+  filter: drop-shadow(5px 7px 0 rgba(20, 21, 16, 0.14));
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 620px) {
+  .footer-mascot {
+    width: 128px;
+    margin: 0;
+    align-self: flex-start;
+  }
+
+  .footer-line {
+    width: 100%;
+  }
+}
+
 .footer-mail {
   display: inline-flex;
   flex-shrink: 0;
@@ -2492,5 +2517,114 @@ a.copy-btn:hover {
   .js .reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ============================================================
+   背景音乐按钮
+   ============================================================ */
+.music-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--acid);
+  box-shadow: 4px 4px 0 var(--shadow);
+  color: #141510;
+  cursor: pointer;
+  transition: transform 0.22s var(--ease-out), box-shadow 0.22s ease;
+}
+
+.music-btn:hover {
+  box-shadow: 6px 6px 0 var(--shadow);
+  transform: translate(-2px, -2px);
+}
+
+.music-btn:active {
+  box-shadow: 2px 2px 0 var(--shadow);
+  transform: translate(1px, 1px);
+}
+
+.music-btn:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.music-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+.music-bars {
+  display: none;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+}
+
+.music-bars i {
+  display: block;
+  width: 3px;
+  height: 6px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.music-btn.is-playing .music-icon-note {
+  display: none;
+}
+
+.music-btn.is-playing .music-bars {
+  display: flex;
+}
+
+.music-btn.is-playing .music-bars i {
+  animation: music-bar 1s ease-in-out infinite;
+}
+
+.music-btn.is-playing .music-bars i:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.music-btn.is-playing .music-bars i:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes music-bar {
+  0%,
+  100% {
+    height: 5px;
+  }
+
+  50% {
+    height: 16px;
+  }
+}
+
+@media (max-width: 620px) {
+  .music-btn {
+    right: 16px;
+    bottom: 16px;
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-btn.is-playing .music-bars i {
+    height: 12px;
+    animation: none;
   }
 }
