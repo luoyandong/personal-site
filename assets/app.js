@@ -101,7 +101,8 @@
      1. 把文字内容渲染到页面
      ========================================================== */
 
-  document.title = config.name ? config.name + " · 个人主页" : "个人主页";
+  document.title =
+    config.siteTitle || (config.name ? config.name + " · 个人主页" : "个人主页");
 
   var metaDescription = $('meta[name="description"]');
   if (metaDescription && config.hero && config.hero.description) {

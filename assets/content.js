@@ -1,5 +1,7 @@
 window.SITE_CONFIG = {
   /* ---------- 基本信息 ---------- */
+  /* 浏览器标签页上的名字；想改标题只改这一行 */
+  siteTitle: "炎冬地带",
   name: "洛炎冬",
   handle: "",
   avatar: "assets/avatar.png",
