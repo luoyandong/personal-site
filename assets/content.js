@@ -35,7 +35,7 @@ window.SITE_CONFIG = {
     facts: [
       { label: "坐标", value: "广西南宁" },
       { label: "身份", value: "大学生" },
-      { label: "MBTI", value: "XXXX" },
+      { label: "MBTI", value: "ISFJ-T" },
       { label: "状态", value: "开放扩列中" },
     ],
     interestsTitle: "我的关键词",
